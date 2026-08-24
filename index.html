@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javier Quejigo Calatayud — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.12);
+    --border: #21262d;
+    --max-w: 720px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease;
+  }
+  header.scrolled { border-color: var(--border); }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: .5px;
+  }
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  nav a.nav-link {
+    font-size: .82rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color .25s ease;
+  }
+  nav a.nav-link:hover { color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero .eyebrow {
+    font-size: .8rem;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p.tagline {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+  }
+
+  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    transition: all .25s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover { filter: brightness(1.15); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(var(--accent), transparent);
+    animation: drop 2s infinite ease-in-out;
+  }
+  @keyframes drop {
+    0%   { opacity: 0; transform: translate(-50%, -10px); }
+    50%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 12px); }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 110px 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-label span.num {
+    font-size: .8rem;
+    color: var(--accent);
+    letter-spacing: .2em;
+  }
+
+  /* Sobre mí */
+  .about-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  .about-text p { color: var(--muted); margin-bottom: 18px; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .skill-tag {
+    padding: 6px 16px;
+    font-size: .78rem;
+    letter-spacing: .05em;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--accent-soft);
+    transition: all .25s ease;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Proyectos */
+  .projects { display: grid; gap: 20px; }
+
+  .project {
+    display: block;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: transform .3s ease, border-color .3s ease;
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .project .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .project h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .project .arrow { color: var(--accent); transition: transform .3s ease; }
+  .project:hover .arrow { transform: translateX(6px); }
+
+  .project p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+
+  .project .stack {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: .75rem;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* Contacto */
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color .3s ease, transform .3s ease;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .contact-card svg { width: 22px; height: 22px; fill: var(--accent); flex-shrink: 0; }
+  .contact-card div small {
+    display: block;
+    color: var(--muted);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .contact-card div span { font-size: .92rem; font-weight: 400; }
+
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .05em;
+  }
+  footer .heart { color: var(--accent); }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    section { padding: 80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">JQ<span>.</span></a>
+      <ul>
+        <li><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+        <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
+        <li><a class="nav-link" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero container">
+    <div>
+      <p class="eyebrow">Portfolio · Desarrollador</p>
+      <h1>Javier Quejigo<br><em>Calatayud</em></h1>
+      <p class="tagline">
+        Construyo software con precisión y criterio.
+        Código limpio, soluciones sólidas y una obsesión sana por el detalle.
+      </p>
+      <div class="btn-row">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+        <a href="#contacto" class="btn btn-outline">Contactar</a>
+      </div>
+    </div>
+    <div class="scroll-hint"></div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="container">
+      <div class="section-label reveal">
+        <span class="num">01</span><h2>Sobre mí</h2>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>
+            Soy <strong>Javier Quejigo Calatayud</strong>, desarrollador apasionado por la
+            tecnología y la creación de software bien hecho. Me muevo con naturalidad
+            entre el desarrollo backend y las herramientas de sistema, siempre buscando
+            soluciones elegantes antes que complicadas.
+          </p>
+          <p>
+            En mi tiempo libre exploro nuevos lenguajes, contribuyo a proyectos open source
+            y comparto mis experiencias como <strong>PyrosDLegend</strong>.
+          </p>
+          <div class="skills">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Git &amp; GitHub</span>
+            <span class="skill-tag">Backend</span>
+            <span class="skill-tag">Open Source</span>
+            <span class="skill-tag">Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="section-label reveal">
+        <span class="num">02</span><h2>Proyectos</h2>
+      </div>
+      <div class="projects">
+        <a class="project reveal" href="https://github.com/YayCuShy" target="_blank" rel="noopener">
+          <div class="p-head">
+            <h3>Logging Library</h3>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p>Biblioteca de logging en Python diseñada para ser simple, extensible y lista para producción.</p>
+          <div class="stack"><span>Python</span><span>Librería</span></div>
+        </a>
+        <a class="project reveal" href="https://github.com/YayCuShy" target="_blank" rel="noopener">
+          <div class="p-head">
+            <h3>Stream Graph</h3>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p>Herramienta de visualización y análisis de datos en streaming.</p>
+          <div class="stack"><span>Python</span><span>Data</span></div>
+        </a>
+        <a class="project reveal" href="https://github.com/YayCuShy" target="_blank" rel="noopener">
+          <div class="p-head">
+            <h3>Más en GitHub</h3>
+            <span class="arrow">&rarr;</span>
+          </div>
+          <p>Explora todos mis repositorios, experimentos y contribuciones.</p>
+          <div class="stack"><span>Open Source</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-label reveal">
+        <span class="num">03</span><h2>Contacto</h2>
+      </div>
+      <div class="contact-links">
+        <a class="contact-card reveal" href="https://github.com/YayCuShy" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <div><small>GitHub</small><span>@YayCuShy</span></div>
+        </a>
+        <a class="contact-card reveal" href="https://es.linkedin.com/in/javier-quejigo-calatayud" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          <div><small>LinkedIn</small><span>javier-quejigo-calatayud</span></div>
+        </a>
+        <a class="contact-card reveal" href="https://x.com/PyrosDLegend" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+          <div><small>X / Twitter</small><span>@PyrosDLegend</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Javier Quejigo Calatayud — Diseñado y construido con <span class="heart">&#9632;</span> y buen código.
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
