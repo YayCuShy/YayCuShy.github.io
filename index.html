@@ -9,6 +9,9 @@
 <meta property="og:description" content="Software con precisión y criterio. Agentes, memoria y sistemas backend.">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1016">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f5f0'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23111214'%3EJ%3Ctspan fill='%23315f86'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <script>
   (() => {
     let theme = null;
@@ -169,8 +172,10 @@
   @media (max-width:620px){
     main{padding-top:68px}
     section{margin-top:84px}
-    .nav-links{gap:16px}
-    .nav-links a:nth-child(2){display:none}
+    nav{padding:16px 20px;gap:14px}
+    .brand{font-size:.98rem}
+    .nav-links{gap:16px;font-size:.68rem;letter-spacing:.12em}
+    .nav-links a:nth-child(1),.nav-links a:nth-child(2){display:none}
     .hero{grid-template-columns:1fr;gap:28px}
     .portrait{order:-1;margin:0}
     .portrait img{width:148px;height:148px}
@@ -261,7 +266,7 @@
 
   <section id="enfoque">
     <div class="section-head"><span class="number">03</span><h2>Enfoque</h2></div>
-    <p class="principles"><em>Verificar antes de actuar.</em> Lo determinista, en código; el modelo, solo donde hace falta razonar. <em>Preguntar antes de salir fuera.</em> Medir lo que hizo el sistema, no solo lo que el modelo dice que hizo. Y decir con claridad qué falta todavía por validar.</p>
+    <p class="principles">La pregunta que más me acompaña es sencilla: <em>¿cómo puedo construir esto mejor?</em> La aplico al código, a la arquitectura y también a mis herramientas y rutinas. <em>Verificar antes de actuar.</em> Lo determinista, en código; el modelo, solo donde hace falta razonar. <em>Preguntar antes de salir fuera.</em> Medir lo que hizo el sistema, no solo lo que el modelo dice que hizo. Y decir con claridad qué falta todavía por validar.</p>
   </section>
 
   <section id="contacto">
